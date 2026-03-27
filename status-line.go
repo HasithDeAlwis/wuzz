@@ -37,14 +37,6 @@ func (s *StatusLineFunctions) HistorySize() string {
 	return strconv.Itoa(count)
 }
 
-func (s *StatusLineFunctions) RequestNumber() string {
-	count, err := history.Count()
-	if err != nil || count == 0 {
-		return "0"
-	}
-	return "1"
-}
-
 func (s *StatusLineFunctions) SearchType() string {
 	entries, err := history.GetHistory()
 	if err == nil && len(entries) > 0 {
