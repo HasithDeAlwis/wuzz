@@ -4,6 +4,8 @@ package history
 import (
 	"database/sql"
 	"fmt"
+	"os"
+	"path/filepath"
 	"sync"
 	"time"
 
@@ -42,6 +44,12 @@ func Init(dbPath string) error {
 		return fmt.Errorf("history already initialized")
 	}
 
+	// Ensure the directory exists
+	dir := filepath.Dir(dbPath)
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		return fmt.Errorf("failed to create database directory: %w", err)
+	}
+
 	var err error
 	db, err = sql.Open("sqlite", dbPath)
 	if err != nil {
@@ -49,12 +57,12 @@ func Init(dbPath string) error {
 	}
 
 	// Test the connection
-	if err := db.Ping(); err != nil {
-		err := db.Close()
-		if err != nil {
-			return err
+	if pingErr := db.Ping(); pingErr != nil {
+		closeErr := db.Close()
+		if closeErr != nil {
+			return fmt.Errorf("failed to connect to database: %v; additionally failed to close DB: %v", pingErr, closeErr)
 		}
-		return fmt.Errorf("failed to connect to database: %w", err)
+		return fmt.Errorf("failed to connect to database: %w", pingErr)
 	}
 
 	// Initialize schema
