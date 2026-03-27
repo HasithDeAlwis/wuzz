@@ -323,7 +323,6 @@ var VIEWS = []string{
 	REQUEST_METHOD_VIEW,
 	REQUEST_DATA_VIEW,
 	REQUEST_HEADERS_VIEW,
-	SEARCH_VIEW,
 	RESPONSE_HEADERS_VIEW,
 	RESPONSE_BODY_VIEW,
 }
@@ -610,8 +609,6 @@ func (a *App) Layout(g *gocui.Gui) error {
 		RESPONSE_HEADERS_VIEW,
 		RESPONSE_BODY_VIEW,
 		STATUSLINE_VIEW,
-		SEARCH_PROMPT_VIEW,
-		SEARCH_VIEW,
 	} {
 		if v, err := setView(g, name); err != nil {
 			if err != gocui.ErrUnknownView {
